@@ -8,7 +8,7 @@ ASP.NET Web API (net10.0) + Vue.js 3 (Vite) + SQL Server + EF Core.
 
 - .NET SDK 10.0+
 - SQL Server (LocalDB или полноценный экземпляр)
-- Node.js 18+
+- Node.js 18+ (ахаххахаха типа для взрослых ахахахахаах... ладно у нас серьезная компания чтобы над таким смеяться)
 
 ---
 
