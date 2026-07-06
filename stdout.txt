@@ -1,0 +1,33 @@
+Используются параметры запуска из C:\GIT\FinanceAppAlfa\Properties\launchSettings.json...
+Сборка…
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5073
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\GIT\FinanceAppAlfa
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (32ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [c].[Id], [c].[IsActive], [c].[MonthlyBudget], [c].[Name]
+      FROM [Categories] AS [c]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (15ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [e].[Id], [e].[CategoryId], [e].[IsActive], [e].[Name], [c].[Id], [c].[IsActive], [c].[MonthlyBudget], [c].[Name]
+      FROM [ExpenseItems] AS [e]
+      INNER JOIN [Categories] AS [c] ON [e].[CategoryId] = [c].[Id]
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT [t].[Id], [t].[Amount], [t].[Comment], [t].[CreatedAt], [t].[ExpenseItemId], [t].[TransactionDate], [e].[Id], [e].[CategoryId], [e].[IsActive], [e].[Name], [c].[Id], [c].[IsActive], [c].[MonthlyBudget], [c].[Name]
+      FROM [Transactions] AS [t]
+      INNER JOIN [ExpenseItems] AS [e] ON [t].[ExpenseItemId] = [e].[Id]
+      INNER JOIN [Categories] AS [c] ON [e].[CategoryId] = [c].[Id]
+      ORDER BY [t].[TransactionDate] DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (25ms) [Parameters=[@date_Date='?' (DbType = DateTime2)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(SUM([t].[Amount]), 0.0)
+      FROM [Transactions] AS [t]
+      WHERE CONVERT(date, [t].[TransactionDate]) = @date_Date
